@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the v0.7.0 transitional .deb for claude-rag-hook.
+# Build the transitional .deb for claude-rag-hook.
 #
 # v0.7 is a metapackage shim: it carries no binaries, no library code,
 # and no hook wiring. Its only purpose is to depend on hydra-rag-hooks
@@ -37,8 +37,8 @@ cat > "$PKG_DIR/usr/share/doc/claude-rag-hook/RENAME.md" <<'EOF'
 
 The claude-rag-hook v0.6.x feature set has been folded into a new
 package, hydra-rag-hooks, which now supports both Anthropic's Claude
-Code AND OpenAI's Codex CLI from a single apt install. v0.7.0 of
-claude-rag-hook is a transitional metapackage that depends on
+Code AND OpenAI's Codex CLI from a single apt install. The current
+claude-rag-hook package depends on
 hydra-rag-hooks; installing or upgrading it automatically pulls the
 new package.
 
@@ -69,7 +69,7 @@ Description: Transitional package - renamed to hydra-rag-hooks
  supports both Claude Code AND OpenAI's Codex CLI from one apt install,
  with the same hooks, retrieval pipeline, and crh operator CLI.
  .
- This v0.7.0 transitional package depends on hydra-rag-hooks so that
+ This transitional package depends on hydra-rag-hooks so that
  \`apt update\` installs the new package automatically. After
  installation you can run \`apt remove claude-rag-hook\` to drop
  this transitional name; hydra-rag-hooks remains installed and

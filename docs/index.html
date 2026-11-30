@@ -421,17 +421,18 @@ crh import &lt;bundle&gt; [path]       # install a bundle from a colleague</code
 
 <p>Indexing a large monorepo can take minutes to hours. If a colleague has already indexed it, they can hand you the result so you do not have to pay the cost again. The bundle holds embeddings, chunked text, and the file manifest; no source code (the trust boundary is still the source repo).</p>
 
-<pre><code># Sender. From inside the indexed project:
-cd ~/example-project
-crh export -o ./example-project.crh.tar.zst
+<pre><code># Sender. Export from an indexed checkout and share the resulting file:
+cd ~/projects/example-project
+crh export
 
-# Or pick where the file lands:
+# Or pass an existing directory to choose where the bundle is written:
 crh export --output ~/share/
 
-# Receiver. apt install claude-rag-hook, cd into their checkout, run import:
-cd ~/example-project
-crh import ~/Downloads/example-project.crh.tar.zst
-# After importing, use `rag &lt;question&gt;` to use it.</code></pre>
+# Receiver. After installing claude-rag-hook, use the exact filename
+# of the bundle you received:
+cd ~/projects/example-project
+bundle_filename='replace-with-the-received-filename'
+crh import ~/Downloads/"$bundle_filename"</code></pre>
 
 <p>The receiver's <strong>current working directory</strong> is the destination, not anything baked into the bundle (the bundle records the sender's project name for display only). The receiver's checkout can be at a different path, or even renamed; pass an explicit second argument to override. The next <code>rag &lt;q&gt;</code> retrieves from the borrowed index immediately. Embedder compatibility is preserved per-index via <code>meta.yaml</code>: a bundle built with a different embedder than the receiver's local default still works (the retrieval path picks the right embedder per-index), and <code>crh import</code> prints a one-line heads-up when that happens.</p>
 

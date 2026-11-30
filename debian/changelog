@@ -1,3 +1,9 @@
+claude-rag-hook (0.7.1-1) unstable; urgency=low
+
+  * Use a generic project in the index-sharing documentation.
+
+ -- Ramazan Yavuz <yavuzramazan1994@gmail.com>  Mon, 30 Nov 2026 20:52:50 +0300
+
 claude-rag-hook (0.7.0-1) unstable; urgency=medium
 
   * This package has been renamed to hydra-rag-hooks. v0.7.0 is a

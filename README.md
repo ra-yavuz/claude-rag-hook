@@ -2,7 +2,7 @@
 
 > **This project has been renamed to [hydra-rag-hooks](https://github.com/ra-yavuz/hydra-rag-hooks).**
 >
-> v0.7.0 of `claude-rag-hook` is a transitional apt package that depends on
+> The `claude-rag-hook` apt package now depends on
 > `hydra-rag-hooks` and prints a one-line note. The new package adds OpenAI
 > Codex CLI support alongside Claude Code from one apt install, and
 > auto-migrates your existing `.claude-rag-index/` folders to the unified
@@ -245,19 +245,18 @@ files burns CPU (or GPU) on whoever runs it first. `crh export` and
 The flow:
 
 ```text
-# Sender. From inside the indexed project:
-cd ~/example-project
-crh export -o ./example-project.crh.tar.zst
+# Sender. Export from an indexed checkout and share the resulting file:
+cd ~/projects/example-project
+crh export
 
-# Or pick where the file lands:
-crh export --output ~/share/   # writes the auto-named bundle into ~/share/
-crh export -o ./my-bundle.crh.tar.zst   # exact filename
+# Or pass an existing directory to choose where the bundle is written:
+crh export --output ~/share/
 
-# Receiver. They install claude-rag-hook (apt or curl), check out the
-# same project somewhere, cd into it, and run import:
-cd ~/example-project
-crh import ~/Downloads/example-project.crh.tar.zst
-# After importing, use `rag <question>` to use it.
+# Receiver. After installing claude-rag-hook, use the exact filename
+# of the bundle you received:
+cd ~/projects/example-project
+bundle_filename='replace-with-the-received-filename'
+crh import ~/Downloads/"$bundle_filename"
 ```
 
 That's the whole loop. The receiver does not need to type the keyword
